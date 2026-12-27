@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Basket Replay — Blinkit Year Recap",
+  "description": "See spend, delivered orders and shopping patterns on your Blinkit orders page. Calculated in this tab.",
+  "version": "1.1.0",
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": { "default_title": "Open Blinkit order history" },
+  "background": { "service_worker": "open.js" },
+  "content_scripts": [{
+    "matches": ["https://blinkit.com/account/orders*", "https://www.blinkit.com/account/orders*"],
+    "js": ["core.js", "scan.js", "design.js", "ui.js", "start.js"],
+    "run_at": "document_idle"
+  }]
+}
